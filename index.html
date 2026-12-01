@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MENU</title>
+  <style>
+    body { margin: 0; padding: 0; background-color: #f7f4ee; }
+    .menu { width: 100%; max-width: 800px; margin: 0 auto; position: relative; }
+    .social-link { position: absolute; top: 15px; z-index: 10; background-color: rgba(0,0,0,.6); padding: 8px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+    .location-link { right: 15px; }
+    .instagram-link { left: 15px; touch-action: manipulation; }
+    .menu-page { width: 100%; height: auto; display: block; }
+    .menu-page + .menu-page { border-top: 6px solid #000; }
+    .menu-status { margin: 0; padding: 70px 16px 24px; text-align: center; font: 1rem system-ui, sans-serif; color: #31271f; }
+    #menu-more { height: 1px; }
+  </style>
+</head>
+<body>
+  <div class="menu">
+    <a class="social-link location-link" href="https://maps.app.goo.gl/woXjXQ1kGcPiGLSj8?g_st=ic" target="_blank" rel="noopener noreferrer" aria-label="الموقع على خرائط Google">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path>
+        <circle cx="12" cy="10" r="3"></circle>
+      </svg>
+    </a>
+    <a class="social-link instagram-link" href="https://www.instagram.com/chaiwmakhbuz?utm_source=ig_web_button_share_sheet&amp;stkn=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      </svg>
+    </a>
+    <div id="menu-pages">
+      <img id="first-menu-page" class="menu-page" src="page1.png" alt="الصفحة 1 من المنيو" fetchpriority="high">
+    </div>
+    <p id="menu-status" class="menu-status" role="status" dir="rtl">جارٍ تحميل المنيو…</p>
+    <div id="menu-more" aria-hidden="true"></div>
+    <noscript><style>#menu-status { display: none; }</style></noscript>
+  </div>
+  <script src="script.js" defer></script>
+</body>
+</html>
