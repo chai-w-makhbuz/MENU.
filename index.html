@@ -5,15 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MENU</title>
   <style>
-    body { margin: 0; padding: 0; background-color: #f7f4ee; }
+    body { margin: 0; padding: 0; background-color: #e8dfd4; }
     .menu { width: 100%; max-width: 800px; margin: 0 auto; position: relative; }
-    .social-link { position: absolute; top: 15px; z-index: 10; background-color: rgba(0,0,0,.6); padding: 8px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+    .social-link { position: fixed; top: 15px; z-index: 10; background-color: rgba(0,0,0,.6); padding: 8px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; }
     .location-link { right: 15px; }
     .instagram-link { left: 15px; touch-action: manipulation; }
     .menu-page { width: 100%; height: auto; display: block; }
-    .menu-page + .menu-page { border-top: 6px solid #000; }
+    #menu-pages > .menu-page + .menu-page { border-top: 6px solid #000; }
     .menu-status { margin: 0; padding: 70px 16px 24px; text-align: center; font: 1rem system-ui, sans-serif; color: #31271f; }
-    #menu-more { height: 1px; }
+    .slideshow-active { overflow: hidden; }
+    .slideshow { position: fixed; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; background-color: #e7ddd2; }
+    .slideshow-track, .slideshow-frame { height: 100%; }
+    .slideshow-frame { position: relative; }
+    .slideshow-frame > .menu-page { height: 100%; object-fit: contain; object-position: center; }
+    .slideshow-frame + .slideshow-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 1;
+      height: 6px;
+      background: #000;
+    }
+    .slideshow-track.is-sliding { animation: slide-up 1.5s ease-in-out both; }
+    @keyframes slide-up { to { transform: translateY(-100%); } }
+    @media (prefers-reduced-motion: reduce) {
+      .slideshow-track.is-sliding { animation-duration: 1ms; }
+    }
   </style>
 </head>
 <body>
@@ -35,9 +52,9 @@
       <img id="first-menu-page" class="menu-page" src="page1.png" alt="الصفحة 1 من المنيو" fetchpriority="high">
     </div>
     <p id="menu-status" class="menu-status" role="status" dir="rtl">جارٍ تحميل المنيو…</p>
-    <div id="menu-more" aria-hidden="true"></div>
     <noscript><style>#menu-status { display: none; }</style></noscript>
   </div>
-  <script src="script.js" defer></script>
+  <div id="menu-slideshow" class="slideshow" aria-hidden="true" hidden></div>
+  <script src="script.js?v=6" defer></script>
 </body>
 </html>
